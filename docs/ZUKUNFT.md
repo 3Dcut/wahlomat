@@ -1,6 +1,14 @@
 # Wahl-O-Mat: Plan für den Umbau mit WarEra Verify
 
-Stand: 2026-12-07. Erstellt im Koordinationsthread, der alle Community-Repos sieht. Wer den Umbau umsetzt, sieht nur dieses Repo; alles Nötige über Verify und die WarEra-Daten steht deshalb hier.
+Stand: 2026-12-07, ergänzt um die Antworten des Inhabers vom selben Tag. Erstellt im Koordinationsthread, der alle Community-Repos sieht. Wer den Umbau umsetzt, sieht nur dieses Repo; alles Nötige über Verify und die WarEra-Daten steht deshalb hier.
+
+## Entscheidungen des Inhabers (2026-12-07)
+
+- **Beide Wahlen:** Präsidentschafts- und Kongresswahlen.
+- **Alle Länder** von Anfang an.
+- **Keine Redaktion:** Übernommen werden die Fragen mit den meisten Stimmen der Bürgerinnen und Bürger.
+- **Keine Frist:** fertig, wenn fertig. Umgesetzt wird nach Verify und Betera.
+- Verify verknüpft nur WarEra-Konten ab Stufe 10 (gilt für alle Apps).
 
 ## Heute
 
@@ -11,7 +19,7 @@ Stand: 2026-12-07. Erstellt im Koordinationsthread, der alle Community-Repos sie
 ## Ziel (Wunsch des Inhabers)
 
 1. **Kandidierende pflegen ihr Profil selbst.** Sie melden sich mit Discord an; WarEra Verify bestätigt, welches WarEra-Konto dazugehört; der Wahl-O-Mat prüft über die WarEra-API, ob dieses Konto in der anstehenden Wahl kandidiert oder auf einer Parteiliste steht. Dann bearbeitet es seine Antworten (1 bis 5 je Frage), Begründungen und eine kurze Vorstellung bis zu einem Stichtag; danach wird das Profil für diese Wahl eingefroren.
-2. **Bürgerinnen und Bürger schlagen Fragen vor.** Wer verifiziert ist und laut WarEra die Staatsbürgerschaft des Landes hat, schlägt Fragen vor (zwei Pole und eine Erläuterung) und stimmt über Vorschläge ab. Eine Redaktion wählt vor der Kandidaturphase die endgültigen Fragen aus.
+2. **Bürgerinnen und Bürger schlagen Fragen vor.** Wer verifiziert ist und laut WarEra die Staatsbürgerschaft des Landes hat, schlägt Fragen vor (zwei Pole und eine Erläuterung) und stimmt über Vorschläge ab. Eine Redaktion gibt es nicht: Zum Ende der Vorschlagsphase werden die Fragen mit den meisten Stimmen übernommen.
 3. **Wählerinnen und Wähler** nutzen den Wahl-O-Mat wie heute ohne Anmeldung; der Abgleich läuft weiter im Browser.
 
 ## WarEra Verify in Kürze
@@ -47,10 +55,11 @@ Beobachtete Zeitleiste: Die Präsidentschaftswahl wird am 1. eines Monats angele
 ## Regeln und Schutz
 
 - Bearbeiten darf nur, wessen verknüpftes WarEra-Konto in der Wahl kandidiert oder auf einer Liste steht. Die Prüfung wiederholt sich beim Speichern, weil Kandidaturen zurückgezogen werden können.
-- Fragen vorschlagen und abstimmen dürfen nur verifizierte Bürgerinnen und Bürger des Landes, mit einer Obergrenze an Vorschlägen je Person und Wahl.
-- Redaktion: Admins blenden unpassende Inhalte aus und legen die endgültigen Fragen fest. Begründungen und Vorstellungen haben Längengrenzen und werden als reiner Text gespeichert.
+- Fragen vorschlagen und abstimmen dürfen nur verifizierte Bürgerinnen und Bürger des Landes, mit einer Obergrenze an Vorschlägen je Person und Wahl. Eine Stimme je Person und Vorschlag; abgestimmt wird bis zum Ende der Vorschlagsphase, die vor der Kandidatur endet, damit die Kandidierenden die Fragen rechtzeitig kennen.
+- Auswahl ohne Redaktion: Am Ende der Vorschlagsphase übernimmt der Dienst die Vorschläge mit den meisten Stimmen, bis die Zahl der Fragen erreicht ist (Einstellung je Wahl, Vorschlag: zehn wie in der heutigen `data.js`). Bei Gleichstand entscheidet der frühere Vorschlag. Die Auswahl läuft automatisch und ist mit den Stimmenzahlen öffentlich nachvollziehbar.
+- Admins greifen nur bei Missbrauch ein (Beleidigungen, Spam, Doppelungen, Verstöße gegen die Regeln): Sie blenden einen Vorschlag mit Begründung aus, die im Protokoll bleibt. Sie wählen keine Fragen aus und ändern keine Stimmen. Begründungen und Vorstellungen haben Längengrenzen und werden als reiner Text gespeichert.
 - Neutralität: Kandidierende erscheinen in zufälliger oder alphabetischer Reihenfolge; alle Antworten sind öffentlich, darauf weist die Bearbeitungsseite hin.
-- Impressum und Datenschutz über Umgebungsvariablen (`LEGAL_NAME`, `LEGAL_ADDRESS`, `LEGAL_EMAIL`) wie bei Verify und Betera.
+- Impressum und Datenschutz ausschließlich über Umgebungsvariablen (`LEGAL_NAME`, `LEGAL_ADDRESS`, `LEGAL_EMAIL`), weil dieses Repo öffentlich ist. Verify und Betera tragen dieselben Angaben im Code, weil ihre Repos privat sind; die Werte kopiert der Inhaber bei der Einrichtung in die Variablen des Dienstes.
 
 ## Übergang
 
@@ -59,13 +68,12 @@ Beobachtete Zeitleiste: Die Präsidentschaftswahl wird am 1. eines Monats angele
 
 ## Phasen
 
-1. **W1:** Dienst, Discord-Anmeldung, Verify-Anbindung, Profilbearbeitung für Kandidierende, Oberfläche liest aus der API; ein Land (Deutschland).
-2. **W2:** Fragevorschläge, Abstimmung, Redaktion.
-3. **W3:** weitere Länder, Archiv vergangener Wahlen, Oberfläche zweisprachig (de/en).
+1. **W1:** Dienst, Discord-Anmeldung, Verify-Anbindung, Profilbearbeitung für Kandidierende bei Präsidentschafts- und Kongresswahlen aller Länder, Oberfläche liest aus der API und ist von Anfang an zweisprachig (de/en).
+2. **W2:** Fragevorschläge und Abstimmung mit automatischer Übernahme der Fragen mit den meisten Stimmen.
+3. **W3:** Archiv vergangener Wahlen, weitere Sprachen nach Bedarf.
 
-## Offene Fragen an den Inhaber
+## Noch festzulegen (beim Umbau, mit dem Inhaber)
 
-- Kongresswahl, Präsidentschaftswahl oder beide?
-- Wer gehört zur Redaktion?
-- Nur Deutschland oder von Anfang an jedes Land?
-- Soll W1 schon zur Kongresswahl im Januar 2027 bereitstehen?
+- Zahl der Fragen je Wahl (Vorschlag: zehn) und Obergrenze der Vorschläge je Person.
+- Beginn und Ende der Vorschlagsphase im Verhältnis zu den Wahlterminen (siehe beobachtete Zeitleiste oben).
+- Sprache der Fragen: Vorschläge stehen in der Sprache, in der sie eingereicht werden; ob Übersetzungen nötig sind, zeigt der Betrieb.
